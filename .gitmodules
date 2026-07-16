@@ -44,3 +44,6 @@
 [submodule "riscv-implementations/muntjac"]
 	path = riscv-implementations/muntjac
 	url = https://github.com/CTSRD-CHERI/muntjac.git
+[submodule "riscv-implementations/kronos/kronos"]
+	path = riscv-implementations/kronos/kronos
+	url = https://github.com/SonalPinto/kronos
