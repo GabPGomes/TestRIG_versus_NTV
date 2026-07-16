@@ -80,7 +80,7 @@ def z_ext(ext_name):
 def x_ext(ext_name):
   return ["", "X"+ext_name]
 
-known_rvfi_dii = {'spike', 'rvbs', 'sail', 'piccolo', 'flute', 'toooba', 'ibex', 'muntjac', 'qemu', 'manual', 'none'}
+known_rvfi_dii = {'spike', 'rvbs', 'sail', 'piccolo', 'flute', 'toooba', 'ibex', 'muntjac', 'qemu', 'gabriel', 'manual', 'none'}
 known_vengine = {'QCVEngine', 'QCVEngine-docker'}
 multi_letter_exts = ["_".join(filter(None, [e0, e1, e2, e3]))
                      for e0 in z_ext("icsr")
@@ -177,6 +177,9 @@ parser.add_argument('--path-to-QCVEngine', metavar='PATH', type=str,
 parser.add_argument('--path-to-sail-riscv-dir', metavar='PATH', type=str,
   default=None,  # This value is set to None so that later it can be set depending on whether CHERI is enabled or not.
   help="The PATH to the directory containing the sail executable. Examples: riscv-implementations/sail-riscv and riscv-implementations/sail-cheri-riscv")
+parser.add_argument('--path-to-gabriel', metavar='PATH', type=str,
+  default=op.join(implementations_path, "gabriel/RVFI_DII_socket_cocotb.py"),
+  help="The PATH to the gabriel run script")
 parser.add_argument('-r', '--architecture', type=str.lower, metavar='ARCH', choices=list(map(str.lower, known_architectures)),
   default='rv32i',
   help="""The architecture to verify, where ARCH is a non case sensitive string
@@ -505,6 +508,10 @@ def spawn_rvfi_dii_server(name, port, log, isa_def):
   elif name == 'muntjac':
     env2["RVFI_DII_PORT"] = str(port)
     cmd = [args.path_to_muntjac]
+  ##############################################################################
+  elif name == 'gabriel':
+    env2["RVFI_DII_PORT"] = str(port)
+    cmd = ['python3', args.path_to_gabriel, str(port)]
   ##############################################################################
   elif name == 'manual':
     return None
